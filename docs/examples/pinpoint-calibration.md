@@ -1,11 +1,20 @@
 # Pinpoint Calibration
 
-The [Pinpoint](../robot/pinpoint.md) needs to know where its two pods are, the
-offsets given to [`pinpoint/init`](../robot/pinpoint.md#init). Instead of
-measuring them with a ruler, let the robot measure them by turning on the spot
-a few times.
+A correctly calibrated [Pinpoint](../robot/pinpoint.md) keeps x and y of
+[`pinpoint/pose`](../robot/pinpoint.md#pose) constant when the robot turns on
+its own center, since the center does not move.
 
-This example uses `mecanum-drive` from [Mecanum Drive](mecanum-drive.md).
+![Left: top view of a robot that drives north, turns sharply toward the east, then goes straight, with a dot for every sample of the pose. Below it, x of the pose over three seconds goes up to about 11 inches in the first second, then flattens out near 14 inches once the robot heads east, one dot per sample. Right: top view of a robot turning on its own center. Below it, x of the pose over three seconds stays almost flat near 0, wobbling by about half an inch, on the same scale as the left chart, one dot per sample.](pinpoint-calibration-intro.svg#only-light)
+![Left: top view of a robot that drives north, turns sharply toward the east, then goes straight, with a dot for every sample of the pose. Below it, x of the pose over three seconds goes up to about 11 inches in the first second, then flattens out near 14 inches once the robot heads east, one dot per sample. Right: top view of a robot turning on its own center. Below it, x of the pose over three seconds stays almost flat near 0, wobbling by about half an inch, on the same scale as the left chart, one dot per sample.](pinpoint-calibration-intro-dark.svg#only-dark)
+
+If the pose does not stay constant while the robot turns, the pod offsets, given
+to [`pinpoint/init`](../robot/pinpoint.md#init), are incorrect. Rather than
+measuring them with a ruler, a robot with a
+[mecanum drivetrain](mecanum-drive.md) can turn around a few times and infer
+the pod offsets.
+
+This example uses [`mecanum-drive`](mecanum-drive.md#wheel-powers) from
+[Mecanum Drive](mecanum-drive.md).
 
 ## How it works
 
@@ -16,9 +25,10 @@ robot turns, and it uses the offsets to take that rolling away. With a wrong
 offset, some is left, so x and y drift away during the turn and come back only
 when the turn is complete.
 
-So the robot can measure its own offsets. Set both to 0 in `pinpoint/init`,
-turn on the spot, and watch x and y go up and down. How far they go gives the
-offsets, and that is what [`find-offsets`](#find-the-offsets) measures.
+So the robot can measure its own offsets. Set both to 0 in
+[`pinpoint/init`](../robot/pinpoint.md#init), turn on the spot, and watch x and
+y go up and down. How far they go gives the offsets, and that is what
+[`find-offsets`](#find-the-offsets) measures.
 
 The drawing shows it for the X pod alone, with the Y offset already right. The
 X pod is 3 inches to the right of the center C, so its offset should be −3 in,
@@ -36,13 +46,14 @@ X offset, and three turns give three waves to measure it from.
 
 ## Spin and record
 
-`spin` turns the robot right at power 0.3, slow enough to be safe, until the
-Pinpoint has counted the given number of full turns. It reads the pose every
-100 ms, prints it after every quarter turn, and returns all the poses it read:
+`spin` turns the robot right at power 0.7, enough to overcome the friction of
+the floor, until the Pinpoint has counted the given number of full turns. It
+reads the pose every 100 ms, prints it after every quarter turn, and returns all
+the poses it read:
 
 ```clojure
 (defn spin [turns]
-  (mecanum-drive 0 0 0.3)
+  (mecanum-drive 0 0 0.7)
   (loop [prev (:heading (pinpoint/pose)) total 0 shown 0 poses []]
     (let [p       (pinpoint/pose)
           total   (+ total (wrap-radians (- (:heading p) prev)))
@@ -59,25 +70,26 @@ Pinpoint has counted the given number of full turns. It reads the pose every
 ```
 
 The heading jumps from -π to π once per turn, so `spin` adds up the change
-between two reads, wrapped with `wrap-radians`, to count the turns.
+between two reads, wrapped with
+[`wrap-radians`](../reference/functions.md#robot-helpers), to count the turns.
 
 Try it first with the offsets you have, for example 0, and spin two turns.
-`spin` returns every pose it read, about forty per turn, so count them
+`spin` returns every pose it read, about eighteen per turn, so count them
 instead of printing them all:
 
 ```clojure
 user=> (pinpoint/init :4-bar 0 0)
 :ready
 user=> (count (spin 2))
-  -93°  x   4.39  y  10.15
- -187°  x  14.31  y   5.13
- -271°  x   9.86  y  -4.06
- -364°  x  -0.20  y   0.52
- -457°  x   4.90  y  10.32
- -541°  x  14.04  y   5.91
- -634°  x   9.54  y  -4.18
- -727°  x  -0.32  y   0.89
-81.0
+ -110°  x   6.62  y  10.61
+ -201°  x  14.61  y   3.34
+ -289°  x   7.58  y  -4.59
+ -379°  x  -0.60  y   2.46
+ -469°  x   6.41  y  10.59
+ -560°  x  14.60  y   3.49
+ -649°  x   7.52  y  -4.60
+ -739°  x  -0.59  y   2.42
+36.0
 ```
 
 The quarter-turn lines appear as the robot turns, and the result comes once it
@@ -124,20 +136,20 @@ pod type and directions here, but with both offsets 0. Then turn three times:
 user=> (pinpoint/init :4-bar 0 0)
 :ready
 user=> (find-offsets 3)
-  -94°  x   4.44  y  10.17
- -188°  x  14.35  y   4.98
- -273°  x   9.65  y  -4.14
- -367°  x  -0.30  y   0.81
- -451°  x   4.12  y  10.05
- -545°  x  14.22  y   5.43
- -638°  x   8.94  y  -4.36
- -723°  x  -0.15  y   0.38
- -817°  x   4.92  y  10.33
- -902°  x  14.12  y   5.71
- -996°  x   9.23  y  -4.28
--1081°  x  -0.03  y   0.06
+ -112°  x   6.89  y  10.62
+ -180°  x  14.02  y   5.95
+ -271°  x   9.92  y  -4.03
+ -361°  x  -0.04  y   0.10
+ -472°  x   6.81  y  10.62
+ -562°  x  14.61  y   3.14
+ -652°  x   7.19  y  -4.61
+ -741°  x  -0.61  y   2.73
+ -832°  x   6.85  y  10.62
+ -922°  x  14.61  y   3.16
+ -990°  x   9.96  y  -4.01
+-1080°  x  -0.01  y   0.02
 x offset -3.00  y offset -7.00
-{:x-offset -2.9999959513638963, :y-offset -7.0000193153256625}
+{:x-offset -3.0001238647203783, :y-offset -7.000094623798242}
 ```
 
 The wrong point goes round in a circle and comes back near 0 after every full
@@ -167,15 +179,17 @@ read.
 
 The offsets are measured from the point the robot turns around, which for a
 mecanum drivetrain is close to the middle of the four wheels. That is the point
-`pinpoint/pose` then tracks. If the robot slides around while it turns, the
-result is off, so run it two or three times and compare.
+[`pinpoint/pose`](../robot/pinpoint.md#pose) then tracks. If the robot slides
+around while it turns, the result is off, so run it two or three times and
+compare.
 
 ## Auto Calibrate
 
-The pod directions are only a setting of `pinpoint/init`, so the robot can find
-them too. With both pods set to `:forward`, `find-directions` drives forward,
-then to the left, each for half a second at power 0.3. A pod whose reading goes
-down instead of up has to be `:reverse`:
+The pod directions are only a setting of
+[`pinpoint/init`](../robot/pinpoint.md#init), so the robot can find them too.
+With both pods set to `:forward`, `find-directions` drives forward, then to the
+left, each for half a second at power 0.3. A pod whose reading goes down instead
+of up has to be `:reverse`:
 
 ```clojure
 (defn find-directions []
@@ -196,9 +210,10 @@ down instead of up has to be `:reverse`:
         [x-dir y-dir]))))
 ```
 
-Try it. The robot drives for 1 second in all, so leave some space around it
-on every side. Set both pods to `:forward` first, which is what
-`pinpoint/init` does when you leave the directions out:
+Try it. The robot drives for 1 second in all, so leave some space around it on
+every side. Set both pods to `:forward` first, which is what
+[`pinpoint/init`](../robot/pinpoint.md#init) does when you leave the directions
+out:
 
 ```clojure
 user=> (pinpoint/init :4-bar 0 0)
@@ -209,7 +224,7 @@ X pod :forward and Y pod :forward
 ```
 
 Here both pods count the right way. A pod reported as `:reverse` needs
-`:reverse` in `pinpoint/init`.
+`:reverse` in [`pinpoint/init`](../robot/pinpoint.md#init).
 
 `spin-calibrate` puts it all together. Give it only the pod type. It finds the
 pod directions, finds the offsets with three turns, gives both to the
@@ -237,10 +252,10 @@ whole time, not only at the end, where a full turn hides any error.
           (println "Too much drift, the robot slipped, so run it again"))))))
 ```
 
-Each `pinpoint/init` resets the pose to 0 and calibrates the IMU, which needs
-the robot to be still. `find-directions` and `spin` stop the wheels before
-they return, and `find-directions` and the pause give the robot time to come to
-rest.
+Each [`pinpoint/init`](../robot/pinpoint.md#init) resets the pose to 0 and
+calibrates the IMU, which needs the robot to be still. `find-directions` and
+[`spin`](#spin-and-record) stop the wheels before they return, and
+`find-directions` and the pause give the robot time to come to rest.
 
 `drift` is the farthest the pose got from 0 during the checking turn. Half an
 inch allows for a little wheel slip; tighten it if your robot turns cleanly.
@@ -251,30 +266,30 @@ Put the robot on the floor and run it:
 ```clojure
 user=> (spin-calibrate :4-bar)
 X pod :forward and Y pod :forward
-  -95°  x   4.71  y  10.55
- -182°  x  14.16  y   6.04
- -278°  x   9.09  y  -4.03
- -363°  x  -0.11  y   0.72
- -459°  x   5.17  y  10.69
- -545°  x  14.29  y   5.68
- -631°  x   9.88  y  -3.76
- -727°  x  -0.25  y   1.14
- -813°  x   4.37  y  10.43
- -908°  x  14.39  y   5.33
- -994°  x   9.59  y  -3.87
--1089°  x  -0.33  y   1.43
-x offset -3.01  y offset -7.00
+ -110°  x   6.65  y  10.88
+ -199°  x  14.68  y   3.86
+ -289°  x   7.69  y  -4.32
+ -378°  x  -0.51  y   2.64
+ -470°  x   6.60  y  10.87
+ -560°  x  14.68  y   3.74
+ -648°  x   7.71  y  -4.32
+ -736°  x  -0.48  y   2.34
+ -827°  x   6.20  y  10.84
+ -915°  x  14.63  y   4.32
+-1005°  x   8.19  y  -4.27
+-1094°  x  -0.44  y   2.10
+x offset -3.01  y offset -7.01
 Checking with one more turn
-  -97°  x   0.00  y  -0.01
- -183°  x  -0.00  y  -0.01
- -278°  x  -0.01  y  -0.00
- -364°  x   0.00  y  -0.00
-Drift at most 0.01 in
-OK, use (pinpoint/init :4-bar -3.01 -7.00 :forward :forward)
+  -90°  x   0.01  y  -0.02
+ -201°  x  -0.01  y  -0.02
+ -291°  x  -0.01  y  -0.00
+ -381°  x   0.00  y  -0.00
+Drift at most 0.02 in
+OK, use (pinpoint/init :4-bar -3.01 -7.01 :forward :forward)
 nil
 ```
 
-After the first three turns the tracked point goes round in a circle, as
-before. During the checking turn it stays at 0, so the offsets are right, and
-the Pinpoint is now set up with them. From now on, use the `pinpoint/init`
-it printed in your program.
+After the first three turns the tracked point goes round in a circle, as before.
+During the checking turn it stays at 0, so the offsets are right, and the
+Pinpoint is now set up with them. From now on, use the
+[`pinpoint/init`](../robot/pinpoint.md#init) it printed in your program.
