@@ -125,6 +125,15 @@ final class SimMotor implements DcMotorEx {
     }
 
     /**
+     * A goBILDA 5203 motor at 1150 RPM (145.1 ticks per turn) driving the
+     * light rollers of an intake or a transfer: 9.2 A at stall, and about
+     * 0.5 A to keep them turning. They also stop quickly.
+     */
+    static SimMotor roller(VoltageSensor battery, Clock clock, SimRobot robot) {
+        return new SimMotor(1150 / 60.0 * 145.1, 145.1, 0.1, 0.3, 9.2, 0.5, true, battery, clock, robot);
+    }
+
+    /**
      * A goBILDA 5203 motor at 312 RPM (537.7 ticks per turn) driving a wheel,
      * with no encoder plugged in: 9.2 A at stall, and about 1.5 A to roll its
      * share of the robot at full speed. Left to float, the robot rolls on

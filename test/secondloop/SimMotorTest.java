@@ -151,6 +151,13 @@ public final class SimMotorTest {
         check("Execution error: No motor named \"Flywheel\" in the robot configuration", out.toString().trim(),
                 "names are case-sensitive");
 
+        out.getBuffer().setLength(0);
+        repl.feed("(motor/set-power \"transfer\" 0.5)");
+        check("0.5", out.toString().trim(), "the transfer motor is in the configuration");
+        out.getBuffer().setLength(0);
+        repl.feed("(motor/set-power \"intake\" 0.5)");
+        check("0.5", out.toString().trim(), "the intake motor is in the configuration");
+
         System.out.println((count - failures) + "/" + count + " passed");
         if (failures > 0) {
             System.exit(1);

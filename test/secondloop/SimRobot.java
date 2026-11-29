@@ -3,7 +3,7 @@ package secondloop;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 /**
- * The simulated robot of RobotSimulator: the battery, the Flywheel, and a mecanum
+ * The simulated robot of RobotSimulator: the battery, the Flywheel, the intake and transfer, and a mecanum
  * drivetrain with the pose it drives. Every motor runs from the one battery, so
  * they all advance together, in steps of STEP_SECONDS: the motors move, their
  * current drains the battery, and the robot moves by how far each wheel
@@ -16,6 +16,10 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 final class SimRobot {
     /** Launches the game artifacts. */
     static final String FLYWHEEL = "flywheel";
+    /** Picks up the game artifacts. */
+    static final String INTAKE = "intake";
+    /** Moves the game artifacts to the flywheel. */
+    static final String TRANSFER = "transfer";
     /** The drive motors, named as in the docs' mecanum example: front left, front right, back left, back right. */
     static final String[] NAMES = {"front_left_drive", "front_right_drive", "back_left_drive", "back_right_drive"};
     /** A goBILDA 104 mm mecanum wheel. */
@@ -28,6 +32,8 @@ final class SimRobot {
 
     final SimBattery battery;
     final SimMotor flywheel;
+    final SimMotor intake;
+    final SimMotor transfer;
     final SimMotor[] motors = new SimMotor[4];
     private final SimMotor.Clock clock;
     private SimPinpoint pinpoint;
@@ -47,6 +53,8 @@ final class SimRobot {
             }
         };
         flywheel = SimMotor.flywheel(terminals, clock, this);
+        intake = SimMotor.roller(terminals, clock, this);
+        transfer = SimMotor.roller(terminals, clock, this);
         for (int i = 0; i < 4; i++) {
             motors[i] = SimMotor.driveWheel(terminals, clock, this);
         }
@@ -73,7 +81,9 @@ final class SimRobot {
             double bl = -motors[2].step(dt) * WHEEL_CIRCUMFERENCE;
             double br = motors[3].step(dt) * WHEEL_CIRCUMFERENCE;
             flywheel.step(dt);
-            double amps = flywheel.amps();
+            intake.step(dt);
+            transfer.step(dt);
+            double amps = flywheel.amps() + intake.amps() + transfer.amps();
             for (SimMotor motor : motors) {
                 amps += motor.amps();
             }
