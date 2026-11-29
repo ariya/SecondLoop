@@ -21,6 +21,7 @@ nav = [
     { "Speed Adjustment" = "examples/speed-adjustment.md" },
     { "Location Tracking" = "examples/location-tracking.md" },
     { "Pinpoint Calibration" = "examples/pinpoint-calibration.md" },
+    { "Field-centric Drive" = "examples/field-centric-drive.md" },
   ] },
   { "Language" = [
     { "Syntax" = "language/basics.md" },

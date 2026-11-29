@@ -54,5 +54,6 @@ From here, the examples build up step by step:
 [mecanum](examples/mecanum-drive.md) drivetrain from the gamepad,
 [changing the speed](examples/speed-adjustment.md) while driving,
 [tracking where the robot is](examples/location-tracking.md) on the
-field, and [calibrating the Pinpoint](examples/pinpoint-calibration.md)
-pod directions and offsets.
+field, [calibrating the Pinpoint](examples/pinpoint-calibration.md)
+pod directions and offsets, and
+[driving relative to the field](examples/field-centric-drive.md).
