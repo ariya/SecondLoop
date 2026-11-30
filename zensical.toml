@@ -17,6 +17,7 @@ nav = [
     { "Launcher Motor" = "examples/launcher.md" },
     { "PIDF Tuning" = "examples/pidf-tuning.md" },
     { "Tank Drive" = "examples/tank-drive.md" },
+    { "Arcade Drive" = "examples/arcade-drive.md" },
     { "Mecanum Drive" = "examples/mecanum-drive.md" },
     { "Speed Adjustment" = "examples/speed-adjustment.md" },
     { "Location Tracking" = "examples/location-tracking.md" },

@@ -49,8 +49,9 @@ nil
 From here, the examples build up step by step:
 [reading the robot heading](examples/heading.md),
 [spinning a launcher motor](examples/launcher.md),
-[tuning its PIDF gains](examples/pidf-tuning.md), driving a
-[tank](examples/tank-drive.md) or
+[tuning its PIDF gains](examples/pidf-tuning.md), driving a two-motor robot
+[like a tank](examples/tank-drive.md) or
+[arcade style](examples/arcade-drive.md) and a
 [mecanum](examples/mecanum-drive.md) drivetrain from the gamepad,
 [changing the speed](examples/speed-adjustment.md) while driving,
 [tracking where the robot is](examples/location-tracking.md) on the
