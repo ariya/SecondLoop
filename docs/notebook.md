@@ -1,15 +1,16 @@
 # Notebook
 
-The notebook is where you talk to the robot. It is a page in your web
-browser, you type a command, it runs on the robot right away, and the result
-appears below it.
+The notebook is where you talk to the robot. Open
+<http://192.168.43.1:9002> in a web browser on your laptop, tablet, or
+phone, type a command, and it runs on the robot right away, with the
+result below it.
 
 ![Notebook window](notebook.png){ .screenshot width="880" }
 
 The robot serves the notebook while the Second Loop OpMode runs, as shown in
-[Setup](setup.md). Open the address that the Driver Hub shows in its
-Second Loop status line, usually <http://192.168.43.1:9002>, in a web browser on a
-laptop that is on the robot's WiFi.
+[Setup](setup.md). Your device must be on the robot's WiFi. If the address
+above doesn't work, use the one that the Driver Hub shows in its Second Loop
+status line.
 
 Type a command in the box at the bottom of the page and press `Enter`. Each
 command you run becomes a cell, with its output below it.
