@@ -63,7 +63,7 @@ extra_css = ["stylesheets/extra.css"]
 generator = false
 
 [project.theme]
-font = false
+font = { text = "Onest" }
 features = [
   "content.code.copy",
   "navigation.footer",
