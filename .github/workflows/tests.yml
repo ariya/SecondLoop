@@ -33,12 +33,15 @@ jobs:
           mkdir -p dist/SecondLoop
           cp build/SecondLoop.java dist/SecondLoop/
           (cd dist && zip -r SecondLoop.zip SecondLoop)
+          unzip -l dist/SecondLoop.zip SecondLoop/SecondLoop.java
       - uses: actions/upload-artifact@v7
         with:
           name: SecondLoop.java
           path: build/SecondLoop.java
+          archive: false
       - uses: actions/upload-artifact@v7
         with:
           name: SecondLoop.zip
           path: dist/SecondLoop.zip
+          archive: false
           if-no-files-found: error
