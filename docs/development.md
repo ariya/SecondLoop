@@ -83,7 +83,7 @@ so the display shows the current state rather than a history:
 (telemetry/add-line (format "heading %.1f" heading))
 ```
 
-Above these, `showStatus` keeps one status line, such as `Second Loop 1.1.22
+Above these, `showStatus` keeps one status line, such as `Second Loop 1.1.30
 at http://192.168.43.1:9002 (1 client)`, so the copy that runs and the
 address a laptop needs are on the Driver Hub from INIT. The first
 `(telemetry/clear)` removes it for good, so a program gets the whole screen. When

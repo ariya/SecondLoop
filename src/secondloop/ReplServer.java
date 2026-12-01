@@ -182,7 +182,7 @@ public final class ReplServer {
     }
 
     /**
-     * The one status line on the Driver Hub, e.g. "Second Loop 1.1.22 at
+     * The one status line on the Driver Hub, e.g. "Second Loop 1.1.30 at
      * http://192.168.43.1:9002 (1 client)". The version is there so a team
      * can tell which copy of the file the robot runs.
      */

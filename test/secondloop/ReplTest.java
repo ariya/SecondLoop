@@ -61,18 +61,18 @@ public final class ReplTest {
     /** The Driver Hub status line, and which address it picks. */
     private static void checkStatus() {
         String[][] cases = {
-            {"Second Loop 1.1.22 at http://192.168.43.1:9002 (0 clients)", ReplServer.status("192.168.43.1", 9002, 0)},
-            {"Second Loop 1.1.22 at http://192.168.43.1:9002 (1 client)", ReplServer.status("192.168.43.1", 9002, 1)},
-            {"Second Loop 1.1.22 at http://192.168.49.1:9002 (2 clients)", ReplServer.status("192.168.49.1", 9002, 2)},
-            {"Second Loop 1.1.22 on port 9002 (0 clients)", ReplServer.status(null, 9002, 0)},
-            {"Second Loop 1.1.22", Version.title("main")},
-            {"Second Loop 1.1.22 (ab123)", Version.title("ab123")},
+            {"Second Loop 1.1.30 at http://192.168.43.1:9002 (0 clients)", ReplServer.status("192.168.43.1", 9002, 0)},
+            {"Second Loop 1.1.30 at http://192.168.43.1:9002 (1 client)", ReplServer.status("192.168.43.1", 9002, 1)},
+            {"Second Loop 1.1.30 at http://192.168.49.1:9002 (2 clients)", ReplServer.status("192.168.49.1", 9002, 2)},
+            {"Second Loop 1.1.30 on port 9002 (0 clients)", ReplServer.status(null, 9002, 0)},
+            {"Second Loop 1.1.30", Version.title("main")},
+            {"Second Loop 1.1.30 (ab123)", Version.title("ab123")},
             {"192.168.43.1", ReplServer.preferredAddress(java.util.Arrays.asList("10.0.0.5", "192.168.43.1"))},
             {"192.168.49.1", ReplServer.preferredAddress(java.util.Arrays.asList("172.17.0.1", "192.168.49.1"))},
             {"10.0.0.5", ReplServer.preferredAddress(java.util.Arrays.asList("10.0.0.5", "172.17.0.1"))},
             {"null", String.valueOf(ReplServer.preferredAddress(new java.util.ArrayList<String>()))},
-            {"Second Loop version 1.1.22", Version.greeting("main")},
-            {"Second Loop version 1.1.22 (commit ab123)", Version.greeting("ab123")},
+            {"Second Loop version 1.1.30", Version.greeting("main")},
+            {"Second Loop version 1.1.30 (commit ab123)", Version.greeting("ab123")},
         };
         for (String[] c : cases) {
             count++;
@@ -735,8 +735,8 @@ public final class ReplTest {
         t.check("Syntax error: Too few arguments to defonce", "(defonce y)");
 
         // Version
-        t.check("{:version \"1.1.22\", :major 1.0, :minor 1.0, :patch 22.0, :commit \"main\"}", "(version)");
-        t.check("\"1.1.22\"", "(:version (version))");
+        t.check("{:version \"1.1.30\", :major 1.0, :minor 1.0, :patch 30.0, :commit \"main\"}", "(version)");
+        t.check("\"1.1.30\"", "(:version (version))");
         t.check("Execution error: Wrong number of args (1) passed to: version", "(version 1)");
 
         // Time

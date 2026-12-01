@@ -53,7 +53,7 @@ upload a new `SecondLoop.java`:
 
 ```clojure
 user=> (version)
-{:version "1.1.22", :major 1.0, :minor 1.0, :patch 22.0, :commit "main"}
+{:version "1.1.30", :major 1.0, :minor 1.0, :patch 30.0, :commit "main"}
 ```
 
 `:commit` is `"main"` for a development build.
@@ -70,7 +70,7 @@ prompt:
 
 ```console
 $ nc 192.168.43.1 9001
-Second Loop version 1.1.22
+Second Loop version 1.1.30
 user=> (+ 1 2)
 3.0
 ```
