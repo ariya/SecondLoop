@@ -1,0 +1,44 @@
+name: Tests
+
+# Every pull request and every push to main runs the tests and uploads
+# SecondLoop.java, both raw and bundled as SecondLoop.zip, which holds
+# SecondLoop/SecondLoop.java. Tagged releases are built by release.yml.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+      - name: Amalgamate, test, and compile-check
+        run: ./build.sh
+      - name: Bundle the single file
+        run: |
+          mkdir -p dist/SecondLoop
+          cp build/SecondLoop.java dist/SecondLoop/
+          (cd dist && zip -r SecondLoop.zip SecondLoop)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SecondLoop.java
+          path: build/SecondLoop.java
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SecondLoop.zip
+          path: dist/SecondLoop.zip
+          if-no-files-found: error
