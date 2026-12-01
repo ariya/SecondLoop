@@ -21,8 +21,23 @@ SOURCE_DIRS = [ROOT / "src" / "secondloop", ROOT / "src" / "clojure", ROOT / "sr
 MARKER = "// @@SECONDLOOP_SOURCES@@"
 INTERNAL_IMPORT = "import secondloop."
 PAGE = ROOT / "src" / "notebook.html"
+VERSION_FILE = ROOT / "src" / "secondloop" / "Version.java"
 
 TOP_LEVEL_TYPE = re.compile(r"^(?:public\s+)?((?:final\s+|abstract\s+)?(?:class|interface|enum)\b)")
+VERSION_PART = re.compile(r'public static final (?:int|String) (MAJOR|MINOR|PATCH|COMMIT) = ([^;]+);')
+
+
+def version_line():
+    """The header line with the version, taken from Version.java so that it
+    always matches what (version) reports on the robot."""
+    values = dict(VERSION_PART.findall(VERSION_FILE.read_text()))
+    missing = {"MAJOR", "MINOR", "PATCH", "COMMIT"} - set(values)
+    if missing:
+        sys.exit("cannot find %s in %s" % (", ".join(sorted(missing)), VERSION_FILE))
+    number = "%s.%s.%s" % (values["MAJOR"], values["MINOR"], values["PATCH"])
+    commit = values["COMMIT"].strip('"')
+    line = "// Second Loop version " + number
+    return line if commit == "main" else line + " (commit " + commit + ")"
 
 
 def split_source(text):
@@ -115,6 +130,7 @@ def amalgamate(page):
 
     header = [
         "// GENERATED FILE - DO NOT EDIT.",
+        version_line(),
         "// Check https://secondloop.io for more details.",
         "",
         "package org.firstinspires.ftc.teamcode;",
