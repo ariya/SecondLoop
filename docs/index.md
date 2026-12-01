@@ -18,10 +18,6 @@ Once Second Loop is [running](setup.md), the robot serves the
 [Notebook](notebook.md) at `192.168.43.1:9002`. Open it in a web
 browser on your laptop, tablet, or phone.
 
-Type a command in the box at the bottom of the page and press `Enter`.
-The command runs on the robot right away, and the result appears below
-it. Press `Up` and `Down` to bring back earlier commands.
-
 ![Notebook window](notebook.png){ .screenshot width="749" }
 
 The examples in this manual are written as a transcript. What you type
@@ -34,10 +30,7 @@ user=> (battery/voltage)
 12.84
 ```
 
-The answer comes from the robot itself, in volts.
-
-Next, show a few messages in the [telemetry](robot/telemetry.md) on
-the Driver Hub:
+Next, show a few messages in the [telemetry](robot/telemetry.md).
 
 ```clojure
 user=> (telemetry/add-line "Hello from my computer")
