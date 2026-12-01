@@ -1,7 +1,8 @@
 name: Release
 
 # Pushing a tag like v1.2.3 runs the tests, then publishes a GitHub release
-# with SecondLoop-v1.2.3.zip, holding SecondLoop-v1.2.3/SecondLoop.java.
+# with SecondLoop-v1.2.3.zip, holding SecondLoop-v1.2.3/SecondLoop.java and an
+# offline copy of the docs.
 on:
   push:
     tags: ['v*']
@@ -27,15 +28,25 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
+      - uses: astral-sh/setup-uv@v10.2.0
       - name: Amalgamate, test, and compile-check
         run: ./build.sh
-      - name: Bundle the single file
+      - name: Build the offline docs
+        run: |
+          # The docs ship in the ZIP, so they must work from the file system:
+          # no web fonts, no instant navigation (it uses fetch), and offline
+          # search. See https://zensical.org/docs/setup/offline/.
+          sed -i -e 's/^font = .*/font = false/' -e '/"navigation\.instant",/d' zensical.toml
+          printf '\n[project.plugins.offline]\n' >> zensical.toml
+          uv run zensical build --clean
+      - name: Bundle the single file and docs
         run: |
           NAME="SecondLoop-${GITHUB_REF_NAME}"
           mkdir -p "dist/$NAME"
           cp build/SecondLoop.java "dist/$NAME/"
+          cp -r site "dist/$NAME/docs"
           (cd dist && zip -r "$NAME.zip" "$NAME")
-          unzip -l "dist/$NAME.zip" "$NAME/SecondLoop.java"
+          unzip -l "dist/$NAME.zip" "$NAME/SecondLoop.java" "$NAME/docs/index.html"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

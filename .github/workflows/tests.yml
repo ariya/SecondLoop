@@ -2,7 +2,8 @@ name: Tests
 
 # Every pull request and every push to main runs the tests and uploads
 # SecondLoop.java, both raw and bundled as SecondLoop.zip, which holds
-# SecondLoop/SecondLoop.java. Tagged releases are built by release.yml.
+# SecondLoop/SecondLoop.java and an offline copy of the docs.
+# Tagged releases are built by release.yml.
 on:
   pull_request:
   push:
@@ -26,14 +27,24 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.x'
+      - uses: astral-sh/setup-uv@v10.2.0
       - name: Amalgamate, test, and compile-check
         run: ./build.sh
-      - name: Bundle the single file
+      - name: Build the offline docs
+        run: |
+          # The docs ship in the ZIP, so they must work from the file system:
+          # no web fonts, no instant navigation (it uses fetch), and offline
+          # search. See https://zensical.org/docs/setup/offline/.
+          sed -i -e 's/^font = .*/font = false/' -e '/"navigation\.instant",/d' zensical.toml
+          printf '\n[project.plugins.offline]\n' >> zensical.toml
+          uv run zensical build --clean
+      - name: Bundle the single file and docs
         run: |
           mkdir -p dist/SecondLoop
           cp build/SecondLoop.java dist/SecondLoop/
+          cp -r site dist/SecondLoop/docs
           (cd dist && zip -r SecondLoop.zip SecondLoop)
-          unzip -l dist/SecondLoop.zip SecondLoop/SecondLoop.java
+          unzip -l dist/SecondLoop.zip SecondLoop/SecondLoop.java SecondLoop/docs/index.html
       - uses: actions/upload-artifact@v7
         with:
           name: SecondLoop.java
