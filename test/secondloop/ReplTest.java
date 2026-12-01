@@ -9,7 +9,8 @@ public final class ReplTest {
     private static int count;
 
     private final StringWriter buffer = new StringWriter();
-    private final Repl repl = new ClojureRepl(new Clojure().createGlobals(), new PrintWriter(buffer));
+    private final Env globals = new Clojure().createGlobals();
+    private final Repl repl = new ClojureRepl(globals, new PrintWriter(buffer));
 
     /** Feeds each line and expects the output of the last one. */
     private void check(String expected, String... lines) {
@@ -140,7 +141,7 @@ public final class ReplTest {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         ReplTest t = new ReplTest();
 
         // Arithmetic
@@ -389,8 +390,23 @@ public final class ReplTest {
         t.check("true", "(let [n @hits] (time/sleep 0.03) (= n @hits))");
         t.check("Execution error: future-cancel expects a future, got: 1.0", "(future-cancel 1)");
         t.check("Syntax error: Can only recur from tail position", "(future (recur))");
-        t.check("Future failed. Execution error: Divide by zero\nExecution error: Divide by zero",
-                "(let [f (future (/ 1 0))] (time/sleep 0.05) @f)");
+
+        // A failing future reports at once: a control loop that died silently is dangerous.
+        // The future waits for `jam`, so the REPL prints the future before the failure, not after.
+        t.check("#'user/jam", "(def jam (atom false))");
+        t.buffer.getBuffer().setLength(0);
+        t.repl.feed("(def failing (future (while (not @jam) (time/sleep 0.01)) (/ 1 0)))");
+        ((Atom) t.globals.lookup(Symbol.of("jam"))).reset(true);
+        for (int i = 0; i < 200 && !t.buffer.toString().contains("Future failed"); i++) {
+            Thread.sleep(10);
+        }
+        count++;
+        String failed = t.buffer.toString().trim();
+        if (!failed.equals("#'user/failing\n\nFuture failed. Execution error: Divide by zero")) {
+            failures++;
+            System.out.println("FAIL (failed future): " + failed);
+        }
+        t.check("Execution error: Divide by zero", "@failing");
 
         // Data and printing
         t.check("(1.0 \"a\" :k sym)", "'(1 \"a\" :k sym)");
