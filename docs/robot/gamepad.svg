@@ -3,13 +3,13 @@
   <g transform="translate(60,0)">
 
     <!-- Triggers and bumpers -->
-    <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
-    <rect x="398" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
-    <path d="M 166 122 C 172 98, 214 88, 256 98 L 254 110 C 216 102, 186 108, 178 126 Z" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M 474 122 C 468 98, 426 88, 384 98 L 386 110 C 424 102, 454 108, 462 126 Z" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
+    <rect x="398" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
+    <path d="M 166 122 C 172 98, 214 88, 256 98 L 254 110 C 216 102, 186 108, 178 126 Z" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 474 122 C 468 98, 426 88, 384 98 L 386 110 C 424 102, 454 108, 462 126 Z" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5" stroke-linejoin="round"/>
 
     <!-- Body -->
-    <path d="M 200 110 C 250 100, 390 100, 440 110 C 490 118, 515 140, 528 185 C 545 245, 565 300, 548 330 C 535 352, 500 350, 485 330 C 465 300, 450 280, 420 278 L 220 278 C 190 280, 175 300, 155 330 C 140 350, 105 352, 92 330 C 75 300, 95 245, 112 185 C 125 140, 150 118, 200 110 Z" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+    <path d="M 200 110 C 250 100, 390 100, 440 110 C 490 118, 515 140, 528 185 C 545 245, 565 300, 548 330 C 535 352, 500 350, 485 330 C 465 300, 450 280, 420 278 L 220 278 C 190 280, 175 300, 155 330 C 140 350, 105 352, 92 330 C 75 300, 95 245, 112 185 C 125 140, 150 118, 200 110 Z" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
 
     <!-- Sticks and D-pad -->
     <circle cx="215" cy="165" r="34" fill="#d0d7de"/>
@@ -33,7 +33,7 @@
     </g>
 
     <!-- Leaders -->
-    <g stroke="#8c959f" stroke-width="1" fill="none">
+    <g stroke="#6e7781" stroke-width="1" fill="none">
       <line x1="62" y1="66" x2="190" y2="79"/>
       <line x1="62" y1="116" x2="170" y2="114"/>
       <line x1="62" y1="166" x2="181" y2="165"/>

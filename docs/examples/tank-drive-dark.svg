@@ -11,7 +11,7 @@
     <line x1="44.0" y1="34.0" x2="44.0" y2="10.8" stroke="#58a6ff" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(44.0,6.0) rotate(-90.0)" fill="#58a6ff"/>
   </g>
   <line x1="180.0" y1="115.0" x2="180.0" y2="74.2" stroke="#ff7b72" stroke-width="3.5"/><path d="M 0 0 l -12.6 -6.8 v 13.5 z" transform="translate(180.0,67.0) rotate(-90.0)" fill="#ff7b72"/>
-  <g opacity="0.35" transform="translate(52.0,268.8) scale(0.4)">
+  <g opacity="0.55" transform="translate(52.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>
     <rect x="398" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>
@@ -63,7 +63,7 @@
   </g>
   <path d="M 465.5 132.0 A 86 86 0 0 1 532.5 89.3" fill="none" stroke="#ff7b72" stroke-width="3.5"/>
   <path d="M 0 0 l -13 -7 v 14 z" transform="translate(535.5,89.3) rotate(1.0)" fill="#ff7b72"/>
-  <g opacity="0.35" transform="translate(412.0,268.8) scale(0.4)">
+  <g opacity="0.55" transform="translate(412.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>
     <rect x="398" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>

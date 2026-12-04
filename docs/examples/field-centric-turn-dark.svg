@@ -14,7 +14,7 @@
     <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#30363d" stroke="#8b949e" stroke-width="1.5"/>
     <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#8b949e"/>
   </g>
-  <g opacity="0.35" transform="translate(52.0,268.8) scale(0.4)">
+  <g opacity="0.55" transform="translate(52.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>
     <rect x="398" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>
@@ -64,7 +64,7 @@
     <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#30363d" stroke="#8b949e" stroke-width="1.5"/>
     <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#8b949e"/>
   </g>
-  <g opacity="0.35" transform="translate(412.0,268.8) scale(0.4)">
+  <g opacity="0.55" transform="translate(412.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>
     <rect x="398" y="68" width="52" height="22" rx="10" fill="#30363d" stroke="#6e7681" stroke-width="1.5"/>

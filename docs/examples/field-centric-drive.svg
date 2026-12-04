@@ -14,15 +14,15 @@
     <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
     <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#57606a"/>
   </g>
-  <g opacity="0.35" transform="translate(52.0,268.8) scale(0.4)">
+  <g opacity="0.55" transform="translate(52.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
-    <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
-    <rect x="398" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
-    <path d="M 166 122 C 172 98, 214 88, 256 98 L 254 110 C 216 102, 186 108, 178 126 Z" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M 474 122 C 468 98, 426 88, 384 98 L 386 110 C 424 102, 454 108, 462 126 Z" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
+    <rect x="398" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
+    <path d="M 166 122 C 172 98, 214 88, 256 98 L 254 110 C 216 102, 186 108, 178 126 Z" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 474 122 C 468 98, 426 88, 384 98 L 386 110 C 424 102, 454 108, 462 126 Z" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5" stroke-linejoin="round"/>
 
     <!-- Body -->
-    <path d="M 200 110 C 250 100, 390 100, 440 110 C 490 118, 515 140, 528 185 C 545 245, 565 300, 548 330 C 535 352, 500 350, 485 330 C 465 300, 450 280, 420 278 L 220 278 C 190 280, 175 300, 155 330 C 140 350, 105 352, 92 330 C 75 300, 95 245, 112 185 C 125 140, 150 118, 200 110 Z" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+    <path d="M 200 110 C 250 100, 390 100, 440 110 C 490 118, 515 140, 528 185 C 545 245, 565 300, 548 330 C 535 352, 500 350, 485 330 C 465 300, 450 280, 420 278 L 220 278 C 190 280, 175 300, 155 330 C 140 350, 105 352, 92 330 C 75 300, 95 245, 112 185 C 125 140, 150 118, 200 110 Z" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
 
     <!-- Sticks and D-pad -->
     <circle cx="215" cy="165" r="34" fill="#d0d7de"/>
@@ -53,8 +53,8 @@
   <text x="540" y="34" text-anchor="middle" font-weight="bold" fill="#24292f">Field-centric</text>
   <rect x="400" y="50" width="280" height="230" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
   <line x1="508.9" y1="158.9" x2="475.6" y2="125.6" stroke="#6e7781" stroke-width="2" stroke-dasharray="5 4"/>
-  <path d="M 0 0 l -12 -6 v 12 z" transform="translate(467.1,117.1) rotate(-135)" fill="#6e7781"/>
-  <text x="452" y="172" text-anchor="middle" font-size="12" fill="#6e7781">robot's front</text>
+  <path d="M 0 0 l -12 -6 v 12 z" transform="translate(467.1,117.1) rotate(-135)" fill="#57606a"/>
+  <text x="452" y="172" text-anchor="middle" font-size="12" fill="#57606a">robot's front</text>
   <line x1="540" y1="138" x2="540" y2="82" stroke="#0969da" stroke-width="4"/>
   <path d="M 540 68 l -9 16 h 18 z" fill="#0969da"/>
   <text x="552" y="104" font-size="12" fill="#0969da">moves away</text>
@@ -67,15 +67,15 @@
     <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
     <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#57606a"/>
   </g>
-  <g opacity="0.35" transform="translate(412.0,268.8) scale(0.4)">
+  <g opacity="0.55" transform="translate(412.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
-    <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
-    <rect x="398" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5"/>
-    <path d="M 166 122 C 172 98, 214 88, 256 98 L 254 110 C 216 102, 186 108, 178 126 Z" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M 474 122 C 468 98, 426 88, 384 98 L 386 110 C 424 102, 454 108, 462 126 Z" fill="#d0d7de" stroke="#8c959f" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
+    <rect x="398" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
+    <path d="M 166 122 C 172 98, 214 88, 256 98 L 254 110 C 216 102, 186 108, 178 126 Z" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 474 122 C 468 98, 426 88, 384 98 L 386 110 C 424 102, 454 108, 462 126 Z" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5" stroke-linejoin="round"/>
 
     <!-- Body -->
-    <path d="M 200 110 C 250 100, 390 100, 440 110 C 490 118, 515 140, 528 185 C 545 245, 565 300, 548 330 C 535 352, 500 350, 485 330 C 465 300, 450 280, 420 278 L 220 278 C 190 280, 175 300, 155 330 C 140 350, 105 352, 92 330 C 75 300, 95 245, 112 185 C 125 140, 150 118, 200 110 Z" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+    <path d="M 200 110 C 250 100, 390 100, 440 110 C 490 118, 515 140, 528 185 C 545 245, 565 300, 548 330 C 535 352, 500 350, 485 330 C 465 300, 450 280, 420 278 L 220 278 C 190 280, 175 300, 155 330 C 140 350, 105 352, 92 330 C 75 300, 95 245, 112 185 C 125 140, 150 118, 200 110 Z" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
 
     <!-- Sticks and D-pad -->
     <circle cx="215" cy="165" r="34" fill="#d0d7de"/>
